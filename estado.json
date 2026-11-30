@@ -42,7 +42,8 @@
   "USD|Retail Sales m/m|2026-11-17T08:30:00-05:00",
   "USD|FOMC Meeting Minutes|2026-11-18T14:00:00-05:00",
   "USD|Core PCE Price Index m/m|2026-11-25T08:30:00-05:00",
-  "USD|Prelim GDP q/q|2026-11-25T08:30:00-05:00"
+  "USD|Prelim GDP q/q|2026-11-25T08:30:00-05:00",
+  "JPY|BOJ Gov Ueda Speaks|2026-11-29T20:05:00-05:00"
  ],
  "resumen_enviado": "2026-11-27",
  "mercado": {
@@ -77,5 +78,25 @@
  },
  "preny_enviado": "2026-11-27",
  "prefra_enviado": "2026-11-27",
- "reacciones": {}
+ "reacciones": {
+  "2026-11-30T01:05:00+00:00": {
+   "hora": "2026-11-30T01:05:00+00:00",
+   "eventos": [
+    "🔴🇯🇵 02:05 · JPY · BOJ Gov Ueda Speaks (previsto — · anterior —)"
+   ],
+   "foto": {
+    "US2Y": 4.712,
+    "US10Y": 4.942,
+    "JP10Y": 2.671,
+    "DXY": 104.121,
+    "EURUSD": 1.0924,
+    "USDJPY": 159.54,
+    "SPF": 7342.25,
+    "NQF": 26988.5,
+    "WTI": 83.16,
+    "ORO": 3681.1
+   },
+   "enviada": false
+  }
+ }
 }
