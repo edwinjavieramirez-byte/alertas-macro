@@ -78,25 +78,5 @@
  },
  "preny_enviado": "2026-11-27",
  "prefra_enviado": "2026-11-27",
- "reacciones": {
-  "2026-11-30T01:05:00+00:00": {
-   "hora": "2026-11-30T01:05:00+00:00",
-   "eventos": [
-    "🔴🇯🇵 02:05 · JPY · BOJ Gov Ueda Speaks (previsto — · anterior —)"
-   ],
-   "foto": {
-    "US2Y": 4.714,
-    "US10Y": 4.946,
-    "JP10Y": 2.672,
-    "DXY": 104.121,
-    "EURUSD": 1.0922,
-    "USDJPY": 159.47,
-    "SPF": 7346.75,
-    "NQF": 27030.5,
-    "WTI": 83.04,
-    "ORO": 3681.1
-   },
-   "enviada": true
-  }
- }
+ "reacciones": {}
 }
