@@ -1,5 +1,5 @@
 {
- "descargado": "2026-12-01T15:35:27.919020+00:00",
+ "descargado": "2026-12-01T17:35:34.355586+00:00",
  "eventos": [
   {
    "title": "OPEC-JMMC Meetings",
@@ -460,7 +460,7 @@
   {
    "title": "RCM/TIPP Economic Optimism",
    "country": "USD",
-   "date": "2026-12-01T10:10:00-05:00",
+   "date": "2026-12-01T10:02:00-05:00",
    "impact": "Low",
    "forecast": "49.3",
    "previous": "48.5"
@@ -590,7 +590,7 @@
    "country": "USD",
    "date": "2026-12-02T10:30:00-05:00",
    "impact": "Low",
-   "forecast": "",
+   "forecast": "0.3M",
    "previous": "1.1M"
   },
   {
