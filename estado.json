@@ -50,7 +50,7 @@
   "escalones": {
    "US2Y": {
     "base": 4.735,
-    "n": 0
+    "n": 1
    },
    "US10Y": {
     "base": 4.926,
@@ -70,7 +70,7 @@
    }
   },
   "lados": {
-   "US10Y@5.0": "abajo",
+   "US10Y@5.0": "arriba",
    "US10Y@5.25": "abajo",
    "USDJPY@155.0": "arriba",
    "USDJPY@160.0": "abajo"
