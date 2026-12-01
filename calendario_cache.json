@@ -1,5 +1,5 @@
 {
- "descargado": "2026-12-01T13:35:26.648689+00:00",
+ "descargado": "2026-12-01T15:35:27.919020+00:00",
  "eventos": [
   {
    "title": "OPEC-JMMC Meetings",
@@ -394,6 +394,14 @@
    "previous": ""
   },
   {
+   "title": "GDT Price Index",
+   "country": "NZD",
+   "date": "2026-12-01T09:13:00-05:00",
+   "impact": "Low",
+   "forecast": "",
+   "previous": "0.0%"
+  },
+  {
    "title": "Manufacturing PMI",
    "country": "CAD",
    "date": "2026-12-01T09:30:00-05:00",
@@ -464,14 +472,6 @@
    "impact": "Low",
    "forecast": "15.8M",
    "previous": "15.5M"
-  },
-  {
-   "title": "GDT Price Index",
-   "country": "NZD",
-   "date": "2026-12-01T10:50:00-05:00",
-   "impact": "Low",
-   "forecast": "",
-   "previous": "0.0%"
   },
   {
    "title": "API Weekly Statistical Bulletin",
