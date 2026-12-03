@@ -1,5 +1,5 @@
 {
- "descargado": "2026-12-03T10:35:26.633854+00:00",
+ "descargado": "2026-12-03T12:35:27.087120+00:00",
  "eventos": [
   {
    "title": "OPEC-JMMC Meetings",
@@ -688,14 +688,6 @@
    "impact": "Low",
    "forecast": "1.5%",
    "previous": "2.5%"
-  },
-  {
-   "title": "French 10-y Bond Auction",
-   "country": "EUR",
-   "date": "2026-12-03T05:18:00-05:00",
-   "impact": "Low",
-   "forecast": "",
-   "previous": ""
   },
   {
    "title": "Challenger Job Cuts y/y",
