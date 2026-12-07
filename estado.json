@@ -82,28 +82,5 @@
  },
  "preny_enviado": "2026-12-07",
  "prefra_enviado": "2026-12-07",
- "reacciones": {
-  "2026-12-07T13:30:00+00:00": {
-   "hora": "2026-12-07T13:30:00+00:00",
-   "eventos": [
-    "🔴🇪🇺 14:30 · EUR · ECB President-Designate Hernandez de Cos Speaks (previsto — · anterior —)"
-   ],
-   "foto": {
-    "US2Y": 4.792,
-    "US10Y": 5.008,
-    "DE10Y": 3.2184,
-    "JP10Y": 2.725,
-    "DXY": 104.675,
-    "EURUSD": 1.0864,
-    "USDJPY": 160.43,
-    "GER40": 25798.23,
-    "VIX": 22.63,
-    "SPF": 7273.25,
-    "NQF": 26632.75,
-    "WTI": 83.26,
-    "ORO": 3788.5
-   },
-   "enviada": true
-  }
- }
+ "reacciones": {}
 }
