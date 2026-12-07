@@ -1,5 +1,5 @@
 {
- "descargado": "2026-12-07T06:35:24.756269+00:00",
+ "descargado": "2026-12-07T08:35:26.861623+00:00",
  "eventos": [
   {
    "title": "ANZ Job Advertisements m/m",
@@ -36,7 +36,7 @@
   {
    "title": "Lloyds HPI m/m",
    "country": "GBP",
-   "date": "2026-12-07T02:00:00-05:00",
+   "date": "2026-12-07T02:04:00-05:00",
    "impact": "Low",
    "forecast": "0.2%",
    "previous": "-0.6%"
