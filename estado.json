@@ -46,7 +46,8 @@
   "JPY|BOJ Gov Ueda Speaks|2026-11-29T20:05:00-05:00",
   "USD|Average Hourly Earnings m/m|2026-12-04T08:30:00-05:00",
   "USD|Non-Farm Employment Change|2026-12-04T08:30:00-05:00",
-  "USD|Unemployment Rate|2026-12-04T08:30:00-05:00"
+  "USD|Unemployment Rate|2026-12-04T08:30:00-05:00",
+  "EUR|ECB President-Designate Hernandez de Cos Speaks|2026-12-07T08:30:00-05:00"
  ],
  "resumen_enviado": "2026-12-07",
  "mercado": {
@@ -81,5 +82,28 @@
  },
  "preny_enviado": "2026-12-04",
  "prefra_enviado": "2026-12-07",
- "reacciones": {}
+ "reacciones": {
+  "2026-12-07T13:30:00+00:00": {
+   "hora": "2026-12-07T13:30:00+00:00",
+   "eventos": [
+    "🔴🇪🇺 14:30 · EUR · ECB President-Designate Hernandez de Cos Speaks (previsto — · anterior —)"
+   ],
+   "foto": {
+    "US2Y": 4.79,
+    "US10Y": 5.006,
+    "DE10Y": 3.2173,
+    "JP10Y": 2.726,
+    "DXY": 104.662,
+    "EURUSD": 1.0867,
+    "USDJPY": 160.41,
+    "GER40": 25810.71,
+    "VIX": 22.71,
+    "SPF": 7277.75,
+    "NQF": 26660.0,
+    "WTI": 83.05,
+    "ORO": 3782.4
+   },
+   "enviada": false
+  }
+ }
 }
