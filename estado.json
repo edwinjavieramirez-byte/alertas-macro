@@ -50,7 +50,8 @@
   "EUR|ECB President-Designate Hernandez de Cos Speaks|2026-12-07T08:30:00-05:00",
   "USD|Federal Funds Rate|2026-12-09T14:00:00-05:00",
   "USD|FOMC Economic Projections|2026-12-09T14:00:00-05:00",
-  "USD|FOMC Statement|2026-12-09T14:00:00-05:00"
+  "USD|FOMC Statement|2026-12-09T14:00:00-05:00",
+  "USD|FOMC Press Conference|2026-12-09T14:30:00-05:00"
  ],
  "resumen_enviado": "2026-12-09",
  "mercado": {
@@ -106,6 +107,26 @@
     "NQF": 26786.0,
     "WTI": 82.12,
     "ORO": 3803.4
+   },
+   "enviada": true
+  },
+  "2026-12-09T19:30:00+00:00": {
+   "hora": "2026-12-09T19:30:00+00:00",
+   "eventos": [
+    "🔴🇺🇸 20:30 · USD · FOMC Press Conference (previsto — · anterior —)"
+   ],
+   "foto": {
+    "US2Y": 4.853,
+    "US10Y": 4.987,
+    "DE10Y": 3.1868,
+    "JP10Y": 2.651,
+    "EURUSD": 1.0816,
+    "USDJPY": 161.63,
+    "VIX": 22.52,
+    "SPF": 7218.5,
+    "NQF": 26666.0,
+    "WTI": 82.34,
+    "ORO": 3765.7
    },
    "enviada": false
   }
