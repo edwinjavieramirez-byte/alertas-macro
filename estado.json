@@ -47,7 +47,10 @@
   "USD|Average Hourly Earnings m/m|2026-12-04T08:30:00-05:00",
   "USD|Non-Farm Employment Change|2026-12-04T08:30:00-05:00",
   "USD|Unemployment Rate|2026-12-04T08:30:00-05:00",
-  "EUR|ECB President-Designate Hernandez de Cos Speaks|2026-12-07T08:30:00-05:00"
+  "EUR|ECB President-Designate Hernandez de Cos Speaks|2026-12-07T08:30:00-05:00",
+  "USD|Federal Funds Rate|2026-12-09T14:00:00-05:00",
+  "USD|FOMC Economic Projections|2026-12-09T14:00:00-05:00",
+  "USD|FOMC Statement|2026-12-09T14:00:00-05:00"
  ],
  "resumen_enviado": "2026-12-09",
  "mercado": {
@@ -82,5 +85,28 @@
  },
  "preny_enviado": "2026-12-09",
  "prefra_enviado": "2026-12-09",
- "reacciones": {}
+ "reacciones": {
+  "2026-12-09T19:00:00+00:00": {
+   "hora": "2026-12-09T19:00:00+00:00",
+   "eventos": [
+    "🔴🇺🇸 20:00 · USD · Federal Funds Rate (previsto 4.25% · anterior 4.00%)",
+    "🔴🇺🇸 20:00 · USD · FOMC Economic Projections (previsto — · anterior —)",
+    "🔴🇺🇸 20:00 · USD · FOMC Statement (previsto — · anterior —)"
+   ],
+   "foto": {
+    "US2Y": 4.811,
+    "US10Y": 4.979,
+    "DE10Y": 3.1897,
+    "JP10Y": 2.651,
+    "EURUSD": 1.0868,
+    "USDJPY": 161.31,
+    "VIX": 21.45,
+    "SPF": 7253.25,
+    "NQF": 26798.75,
+    "WTI": 82.14,
+    "ORO": 3805.0
+   },
+   "enviada": false
+  }
+ }
 }
