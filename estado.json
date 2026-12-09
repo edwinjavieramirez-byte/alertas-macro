@@ -116,17 +116,18 @@
     "🔴🇺🇸 20:30 · USD · FOMC Press Conference (previsto — · anterior —)"
    ],
    "foto": {
-    "US2Y": 4.853,
-    "US10Y": 4.987,
-    "DE10Y": 3.1868,
+    "US2Y": 4.834,
+    "US10Y": 4.973,
+    "DE10Y": 3.1813,
     "JP10Y": 2.651,
-    "EURUSD": 1.0816,
-    "USDJPY": 161.63,
-    "VIX": 22.52,
-    "SPF": 7218.5,
-    "NQF": 26666.0,
-    "WTI": 82.34,
-    "ORO": 3765.7
+    "DXY": 105.174,
+    "EURUSD": 1.0821,
+    "USDJPY": 161.56,
+    "VIX": 22.75,
+    "SPF": 7207.25,
+    "NQF": 26622.25,
+    "WTI": 82.4,
+    "ORO": 3746.5
    },
    "enviada": false
   }
