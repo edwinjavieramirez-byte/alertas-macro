@@ -87,29 +87,6 @@
  "preny_enviado": "2026-12-09",
  "prefra_enviado": "2026-12-09",
  "reacciones": {
-  "2026-12-09T19:00:00+00:00": {
-   "hora": "2026-12-09T19:00:00+00:00",
-   "eventos": [
-    "🔴🇺🇸 20:00 · USD · Federal Funds Rate (previsto 4.25% · anterior 4.00%)",
-    "🔴🇺🇸 20:00 · USD · FOMC Economic Projections (previsto — · anterior —)",
-    "🔴🇺🇸 20:00 · USD · FOMC Statement (previsto — · anterior —)"
-   ],
-   "foto": {
-    "US2Y": 4.811,
-    "US10Y": 4.975,
-    "DE10Y": 3.1903,
-    "JP10Y": 2.651,
-    "DXY": 104.76,
-    "EURUSD": 1.0869,
-    "USDJPY": 161.3,
-    "VIX": 21.4,
-    "SPF": 7252.25,
-    "NQF": 26786.0,
-    "WTI": 82.12,
-    "ORO": 3803.4
-   },
-   "enviada": true
-  },
   "2026-12-09T19:30:00+00:00": {
    "hora": "2026-12-09T19:30:00+00:00",
    "eventos": [
