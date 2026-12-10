@@ -86,26 +86,5 @@
  },
  "preny_enviado": "2026-12-09",
  "prefra_enviado": "2026-12-09",
- "reacciones": {
-  "2026-12-09T19:30:00+00:00": {
-   "hora": "2026-12-09T19:30:00+00:00",
-   "eventos": [
-    "🔴🇺🇸 20:30 · USD · FOMC Press Conference (previsto — · anterior —)"
-   ],
-   "foto": {
-    "US2Y": 4.83,
-    "US10Y": 4.971,
-    "DE10Y": 3.1795,
-    "JP10Y": 2.651,
-    "EURUSD": 1.0819,
-    "USDJPY": 161.59,
-    "VIX": 22.76,
-    "SPF": 7205.0,
-    "NQF": 26627.0,
-    "WTI": 82.41,
-    "ORO": 3750.8
-   },
-   "enviada": true
-  }
- }
+ "reacciones": {}
 }
