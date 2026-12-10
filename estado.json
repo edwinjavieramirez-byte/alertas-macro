@@ -51,7 +51,11 @@
   "USD|Federal Funds Rate|2026-12-09T14:00:00-05:00",
   "USD|FOMC Economic Projections|2026-12-09T14:00:00-05:00",
   "USD|FOMC Statement|2026-12-09T14:00:00-05:00",
-  "USD|FOMC Press Conference|2026-12-09T14:30:00-05:00"
+  "USD|FOMC Press Conference|2026-12-09T14:30:00-05:00",
+  "USD|Core CPI m/m|2026-12-10T08:30:00-05:00",
+  "USD|Core CPI y/y|2026-12-10T08:30:00-05:00",
+  "USD|CPI m/m|2026-12-10T08:30:00-05:00",
+  "USD|CPI y/y|2026-12-10T08:30:00-05:00"
  ],
  "resumen_enviado": "2026-12-10",
  "mercado": {
@@ -86,5 +90,31 @@
  },
  "preny_enviado": "2026-12-09",
  "prefra_enviado": "2026-12-10",
- "reacciones": {}
+ "reacciones": {
+  "2026-12-10T13:30:00+00:00": {
+   "hora": "2026-12-10T13:30:00+00:00",
+   "eventos": [
+    "🔴🇺🇸 14:30 · USD · Core CPI m/m (previsto 0.2% · anterior 0.3%)",
+    "🔴🇺🇸 14:30 · USD · Core CPI y/y (previsto 2.9% · anterior 2.6%)",
+    "🔴🇺🇸 14:30 · USD · CPI m/m (previsto -0.1% · anterior 0.4%)",
+    "🔴🇺🇸 14:30 · USD · CPI y/y (previsto 3.7% · anterior 3.7%)"
+   ],
+   "foto": {
+    "US2Y": 4.807,
+    "US10Y": 4.955,
+    "DE10Y": 3.1619,
+    "JP10Y": 2.644,
+    "DXY": 104.906,
+    "EURUSD": 1.0852,
+    "USDJPY": 161.19,
+    "GER40": 25781.73,
+    "VIX": 21.07,
+    "SPF": 7223.75,
+    "NQF": 26657.0,
+    "WTI": 82.57,
+    "ORO": 3807.8
+   },
+   "enviada": false
+  }
+ }
 }
