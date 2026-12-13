@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "Qué hacer: completo (todo), rapido (fotos y datos) o cierre (cierre de NY)"
+        description: "Qué hacer: completo (todo), rapido (fotos y datos), cierre (cierre de NY) o informe (informe de alto impacto USD)"
         required: false
         default: "completo"
         type: choice
@@ -16,6 +16,7 @@ on:
           - completo
           - rapido
           - cierre
+          - informe
       forzar_semanal:
         description: "Rehacer tesis y escenarios de la semana (1 = sí)"
         required: false
@@ -33,6 +34,11 @@ on:
     - cron: "5,20,35,50 6-20 * * 1-5"   # L-V cada 15 min (respaldo de cron-job.org, que la lanza cada 5)
     - cron: "15 20,21 * * 1-5"          # L-V cierre de Nueva York: el script solo ejecuta la que cae
                                         # después de las 16:00 de Nueva York (verano e invierno)
+    # Informe de alto impacto USD cuando la última noticia termina tarde (FOMC en invierno: ~21:15 UTC; discursos
+    # del presidente de la Fed por la tarde o la noche de NY). El paso «¿Toca el informe?» lee docs/datos.json y,
+    # si no hay ningún informe pendiente y en hora, la ejecución termina en unos segundos sin lanzar el script.
+    - cron: "10,40 21-23 * * 1-5"       # L-V 21:10-23:40 UTC
+    - cron: "10,40 0-4 * * 2-6"         # y de madrugada (UTC) del día siguiente, hasta las 04:40
 
 concurrency:
   group: agenda
@@ -44,18 +50,51 @@ permissions:
 jobs:
   actualizar:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # 25: el informe de alto impacto de un día de Fed (15 búsquedas) puede tardar varios minutos
+    timeout-minutes: 25
+    env:
+      # rapido = fotos y resultados de datos recién publicados · cierre = precios y resumen del día ·
+      # informe = solo el informe de alto impacto USD · completo = todo (domingo, a mano o al cambiar el script).
+      # Si la ejecución trae un modo (cron-job.org o a mano), manda ese; si no, se deduce de la línea de horario.
+      MODO: ${{ github.event.inputs.modo || (github.event.schedule == '5,20,35,50 6-20 * * 1-5' && 'rapido') || (github.event.schedule == '15 20,21 * * 1-5' && 'cierre') || ((github.event.schedule == '10,40 21-23 * * 1-5' || github.event.schedule == '10,40 0-4 * * 2-6') && 'informe') || 'completo' }}
     steps:
+      # ref main: si esta ejecución esperó en cola a otra que acaba de guardar datos, parte de lo último guardado
+      # (y no repite un informe que la anterior ya ha hecho)
       - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: ¿Toca el informe?
+        id: toca
+        if: env.MODO == 'informe'
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          try:
+              d = json.load(open("docs/datos.json", encoding="utf-8"))
+              p = (d.get("alto_impacto") or {}).get("proximo_utc")
+              toca = bool(p) and datetime.fromisoformat(p) <= datetime.now(timezone.utc)
+              print(f"Próximo informe pendiente: {p or 'ninguno'}")
+          except Exception as e:
+              print(f"No se pudo leer docs/datos.json ({e}): se ejecuta por si acaso")
+              toca = True
+          print("Toca: se lanza el script" if toca else "No toca: esta ejecución termina aquí")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"ejecutar={1 if toca else 0}\n")
+          PY
 
       - uses: actions/setup-python@v5
+        if: env.MODO != 'informe' || steps.toca.outputs.ejecutar == '1'
         with:
           python-version: "3.12"
           cache: pip
 
       - run: pip install -r requirements.txt
+        if: env.MODO != 'informe' || steps.toca.outputs.ejecutar == '1'
 
       - name: Generar datos de la agenda
+        if: env.MODO != 'informe' || steps.toca.outputs.ejecutar == '1'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AGENDA_MODELO_SEMANAL: ${{ vars.AGENDA_MODELO_SEMANAL }}
@@ -63,13 +102,10 @@ jobs:
           # Nivel de USD/JPY a partir del cual se avisa del riesgo de intervención de Japón (por defecto 158)
           AGENDA_JPY_INTERVENCION: ${{ vars.AGENDA_JPY_INTERVENCION }}
           FORZAR_SEMANAL: ${{ github.event.inputs.forzar_semanal }}
-          # rapido = solo resultados de datos recién publicados · cierre = precios y resumen del día ·
-          # completo = todo (domingo, a mano o al cambiar el script). Si la ejecución trae un modo
-          # (cron-job.org o a mano), manda ese; si no, se deduce de la línea de horario que la lanzó.
-          MODO: ${{ github.event.inputs.modo || github.event.schedule == '5,20,35,50 6-20 * * 1-5' && 'rapido' || (github.event.schedule == '15 20,21 * * 1-5' && 'cierre' || 'completo') }}
         run: python agenda/agenda.py
 
       - name: Guardar datos
+        if: env.MODO != 'informe' || steps.toca.outputs.ejecutar == '1'
         run: |
           git config user.name "agenda-bot"
           git config user.email "agenda-bot@users.noreply.github.com"
