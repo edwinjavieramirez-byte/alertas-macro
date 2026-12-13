@@ -187,6 +187,35 @@ a{color:var(--accent)}
 .reac .t{font-weight:700}
 .reac .d{color:var(--ink-2)}
 
+/* Alto impacto USD */
+.ai-cab{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--ink-2)}
+.tono{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:3px 11px;border-radius:999px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.tono.hawkish{background:var(--warn-bg);color:var(--warn-t);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--warn-t) 45%,transparent)}
+.tono.dovish{background:var(--info-bg);color:var(--info-t);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--info-t) 45%,transparent)}
+.tono.neutral{background:var(--surface-2);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.ai-frase{font-family:var(--display);font-weight:var(--dw);letter-spacing:var(--dt);font-size:calc(var(--h2) * .9);line-height:1.25}
+.ai-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px}
+.ai-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ai-col .box{overflow-wrap:anywhere}
+.fase{display:flex;flex-direction:column;gap:5px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.fase:last-child{border-bottom:0}
+.fase .t{font-weight:700}
+.fase .d{color:var(--ink-2)}
+.niv{display:flex;flex-wrap:wrap;gap:6px}
+.niv span{font-size:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:2px 8px;overflow-wrap:anywhere;max-width:100%}
+.niv span b{font-weight:700;margin-right:4px}
+.frases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.frases .box{font-size:13px}
+.ai-esc{display:flex;flex-direction:column;gap:3px;font-size:13px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 12px;overflow-wrap:anywhere}
+.ai-esc .d{color:var(--ink-2)}
+a.f{font-size:12px;white-space:nowrap}
+.tdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px;vertical-align:1px}
+.tdot.hawkish{background:var(--warn-t)} .tdot.dovish{background:var(--info-t)} .tdot.neutral{background:var(--muted)}
+.seg button.vacio{opacity:.6}
+details.fuentes{font-size:13px}
+details.fuentes summary{cursor:pointer;font-weight:600;color:var(--ink-2)}
+details.fuentes ul{margin-top:8px;overflow-wrap:anywhere}
+
 /* Correlaciones */
 .cor{display:flex;flex-direction:column}
 .cor-h,.cor-r{display:grid;grid-template-columns:minmax(0,1.6fr) 150px 64px 64px 160px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -232,7 +261,7 @@ details.help{background:var(--surface);border:1px solid var(--line);border-radiu
 details.help summary{cursor:pointer;font-weight:700}
 details.help div{color:var(--ink-2);max-width:76ch;display:flex;flex-direction:column;gap:8px;padding-top:8px}
 details.help code{font-size:12.5px;background:var(--surface-2);padding:1px 5px;border-radius:4px;color:var(--ink)}
-@media (max-width:1000px){.grid2,.ses{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.grid2,.ses,.ai-grid,.frases{grid-template-columns:minmax(0,1fr)}}
 #bancos,#riesgos{display:flex;flex-direction:column;gap:10px}
 @media (max-width:1100px){.lg-row{grid-template-columns:repeat(6,minmax(0,1fr))}.kpi{grid-column:span 2}.kpi:nth-child(n+4){grid-column:span 3}}
 @media (max-width:900px){.cor-h{display:none}.cor-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px}.cor-r .nm,.cor-r .cspark-c{grid-column:1/-1}.mlab{display:inline}}
@@ -267,6 +296,11 @@ details.help code{font-size:12.5px;background:var(--surface-2);padding:1px 5px;b
   <section class="panel" aria-label="Tu sesión de Nueva York">
     <div class="phead"><div><h2>Tu sesión de Nueva York</h2><p id="sesSub"></p></div></div>
     <div class="ses" id="sesion"></div>
+  </section>
+
+  <section class="panel" aria-label="Alto impacto USD">
+    <div class="phead"><div><h2>Alto impacto USD</h2><p id="aiSub"></p></div><div class="vtools"><div class="seg" role="tablist" id="aiSem"></div><div class="seg" role="tablist" id="aiTabs"></div></div></div>
+    <div id="ai"></div>
   </section>
 
   <div class="grid2">
@@ -329,6 +363,7 @@ details.help code{font-size:12.5px;background:var(--surface-2);padding:1px 5px;b
       <p><b>Sesgo de USD/JPY</b> (propio, no es el espejo del dólar): tendencia frente a las medias de 20 y 50 días · diferencial 10A EE. UU.-Japón (±5 pb) · bono a 2 años de EE. UU. (±8 pb) · VIX (con miedo se compra yen) · sorpresas de los datos de EE. UU. menos las de Japón. El aviso de intervención no vota: salta por encima del nivel configurado (158 por defecto) o con una subida de más del 2,5 % en la semana.</p>
       <p><b>Sesgo de S&amp;P 500 y Nasdaq:</b> tendencia frente a las medias de 50 y 200 días · distancia al máximo de 5 años · VIX · bono a 10 años.</p>
       <p><b>Tu sesión de Nueva York:</b> se toman fotos del mercado a horas fijas, cada una en la hora real de su mercado: apertura de Londres (8:00 de Londres) y cierre de Londres (16:00 de Londres, la hora del fix); antes de los datos de las 8:30 NY y apertura de Wall Street (9:30 NY) y alrededor de cada dato de impacto alto (y de los de impacto medio que caen en tu sesión). Justo antes de los datos, Claude Sonnet con búsqueda web redacta el sesgo pre-NY con lo que ha hecho Londres, los diferenciales, los futuros y las noticias de la mañana. El rango esperado no usa IA: sale del régimen de volatilidad de 20 días y del día de la semana, con tu histórico (movimiento de cierre a cierre, no el máximo-mínimo). Al cierre se mide la sesión desde la foto pre-NY y se compara la IA con el sesgo por reglas, con «seguir a Londres» y con «ir contra Londres». Si el sesgo pre-NY se genera tarde (ya publicados los datos), se muestra pero no cuenta en la validación.</p>
+      <p><b>Alto impacto USD:</b> un informe al día (por fecha de Nueva York) sobre todas las noticias de EE. UU. de impacto alto: datos (IPC, NFP, PCE, ISM, ventas minoristas…), decisiones de la Fed y discursos del presidente de la Fed. Claude Sonnet con búsqueda web mira qué esperaba el mercado antes, la fuente primaria (Fed, BLS, BEA…), la rueda de prensa o el discurso con varias fuentes en directo, la reacción por fases (DXY, EUR/USD, bonos a 2 y 10 años, S&amp;P 500, Nasdaq y oro) y el resto de la semana con escenarios para EUR/USD. Cada cifra lleva su fuente y lo que no se pudo comprobar aparece en «No disponible». Se publica a las 21:00 de Madrid o, si alguna noticia termina después (la rueda de prensa del FOMC en invierno, un discurso por la tarde de Nueva York), 45 minutos después de que termine. Si sale más de una hora tarde, se marca «tardío». Los días sin noticias USD de impacto alto no se llama a la IA. Coste estimado: unos 0,35-0,45 $ un día solo con datos y 0,70-0,90 $ un día con Fed, unos 3,5-5 $ al mes. Ya va incluido en el coste real que se ve arriba, y cada informe muestra el suyo. No es una recomendación de inversión.</p>
       <p><b>¿Acierta el sesgo?</b> Se aplican las mismas reglas a los 5 años de histórico (sin el factor de datos, del que no hay histórico) y además se guarda en vivo el sesgo del domingo y el de cada cierre. Acierto = el signo del sesgo coincide con el del movimiento. Azar = lo que acertarías apostando en la misma dirección con la frecuencia real de subidas y bajadas. El margen (±) es el ruido esperable por el tamaño de la muestra: una ventaja menor que el margen puede ser casualidad.</p>
       <p><b>Etiqueta:</b> +3 o más alcista fuerte · +1 o +2 alcista · 0 neutral · −1 o −2 bajista · −3 o menos bajista fuerte.</p>
       <p><b>Fuentes:</b> Forex Factory (calendario), CNBC, Yahoo Finance, la Fed de St. Louis y el Ministerio de Finanzas de Japón (precios), API de Claude con búsqueda web (resultados, FedWatch y textos). Solo con fines informativos: no es una recomendación de inversión.</p>
@@ -364,7 +399,7 @@ function pintar(datos){
   const hs=HS();
   $("#aviso").innerHTML=(D._ejemplo?`<div class="msg warn">${esc(D._ejemplo)}</div>`:"")+(hs.normal?"":
     `<div class="msg warn"><b>Esta semana todo va una hora antes:</b> Europa ya ha cambiado de hora y EE. UU. todavía no. Tu sesión de Nueva York va de ${hs.inicio} a ${hs.fin} y los datos de EE. UU. de las 8:30 NY salen a las <b>${hs.datos}</b> de Madrid. La agenda ya muestra las horas correctas.</div>`);
-  kpis();sesion();tesis();factores();agenda();mercado();bancos();correl();valid();anterior();
+  kpis();sesion();altoImpacto();tesis();factores();agenda();mercado();bancos();correl();valid();anterior();
   $("#diag").innerHTML=D.diagnostico&&D.diagnostico.length?`<p><b>Avisos de la última actualización:</b></p><ul class="lst">${D.diagnostico.map(d=>"<li>"+esc(d)+"</li>").join("")}</ul>`:"";
 }
 
@@ -516,6 +551,74 @@ function sesion(){
   if(I.marcas&&I.marcas.length){const NM={europa:"Londres",pre_ny:"pre-NY",apertura_ny:"Wall Street",londres:"cierre de Londres",cierre:"cierre de NY"};
     Rr+=`<p class="foot">Fotos de hoy: ${I.marcas.map(m=>(NM[m.marca]||m.marca)+" "+esc(m.hora)).join(" · ")}</p>`}
   $("#sesion").innerHTML=`<div class="col">${L}</div><div class="col">${Rr}</div>`;
+}
+
+/* ---- informe de alto impacto USD ---- */
+let aiSel=null,aiSem=null;
+const TONO={hawkish:"Hawkish",neutral:"Neutral",dovish:"Dovish"};
+const NIV=[["DXY","DXY"],["EURUSD","EUR/USD"],["US2Y","2A"],["US10Y","10A"],["SPX","S&P 500"],["NDX","Nasdaq"],["ORO","Oro"]];
+const okUrl=u=>typeof u==="string"&&/^https?:\/\/[^\s"'<>]+$/i.test(u.trim());
+const fte=u=>okUrl(u)?` · <a class="f" href="${esc(u.trim())}" target="_blank" rel="noopener">fuente</a>`:"";
+const lst=a=>Array.isArray(a)&&a.length?`<ul class="lst">${a.map(x=>"<li>"+(typeof x==="string"?esc(x):esc(x.frase||x.texto||"")+fte(x.fuente))+"</li>").join("")}</ul>`:"";
+const tonoPill=t=>`<span class="tono ${esc(t)}">${TONO[t]||esc(t)}</span>`;
+function aiDia(d){const x=d.informe;if(x&&!x.error&&!x.sin_eventos)return 2;if(x&&x.sin_eventos)return 0;return d.plan&&d.plan.n_eventos?1:0}
+function altoImpacto(){
+  const A=D.alto_impacto;
+  if(!A||!A.dias||!A.dias.length){$("#aiSub").textContent="";$("#aiSem").innerHTML="";$("#aiTabs").innerHTML="";$("#ai").innerHTML=`<div class="empty">Se activa con la primera actualización de esta versión.</div>`;return}
+  const hoy=new Date().toLocaleDateString("sv-SE",{timeZone:"America/New_York"});
+  const ant=A.dias.filter(d=>d.semana==="anterior"),act=A.dias.filter(d=>d.semana!=="anterior");
+  const conInf=l=>l.filter(d=>aiDia(d)===2);
+  if(!aiSem)aiSem=!conInf(act).length&&conInf(ant).length&&!act.some(d=>d.fecha===hoy&&aiDia(d)===1)?"anterior":"actual";
+  const L=aiSem==="anterior"&&ant.length?ant:act;
+  if(!aiSel||!L.some(d=>d.fecha===aiSel)){const c=conInf(L);aiSel=((L.find(d=>d.fecha===hoy&&aiDia(d)===2))||c[c.length-1]||L.find(d=>d.fecha===hoy)||L[0]).fecha}
+  $("#aiSem").innerHTML=ant.length?[["actual","Esta semana"],["anterior","Semana anterior"]].map(([k,t])=>`<button role="tab" type="button" data-k="${k}" aria-selected="${aiSem===k}">${t}</button>`).join(""):"";
+  $("#aiSem").style.display=ant.length?"":"none";
+  $("#aiTabs").innerHTML=L.map(d=>{const i=new Date(d.fecha+"T12:00:00Z").getUTCDay()-1,x=d.informe,k=aiDia(d);
+    const marca=k===2?`<span class="tdot ${esc(x.tono&&x.tono.etiqueta||"neutral")}" aria-hidden="true"></span>`:k===1?`<span class="nalt" title="${d.plan.n_eventos} noticia(s) USD de impacto alto" aria-label="${d.plan.n_eventos} noticia(s) USD de impacto alto">${d.plan.n_eventos}</span>`:"";
+    return`<button role="tab" type="button" data-d="${d.fecha}" aria-selected="${d.fecha===aiSel}" class="${k===0?"vacio":""}">${DIAS[i].slice(0,3)} ${+d.fecha.slice(8)}${marca}</button>`}).join("");
+  $("#aiSem").onclick=e=>{const b=e.target.closest("button");if(b){aiSem=b.dataset.k;aiSel=null;altoImpacto()}};
+  $("#aiTabs").onclick=e=>{const b=e.target.closest("button");if(b){aiSel=b.dataset.d;altoImpacto()}};
+  const d=L.find(x=>x.fecha===aiSel);
+  $("#aiSub").textContent="Informe del "+fd(d.fecha)+" (fecha de Nueva York) · horas de Nueva York salvo que se indique";
+  $("#ai").innerHTML=informeHTML(d,hoy,A);
+}
+function informeHTML(d,hoy,A){
+  const x=d.informe,p=d.plan,esHoy=d.fecha===hoy;
+  if(x&&x.sin_eventos||(!x&&p&&!p.n_eventos&&d.fecha<=hoy))return`<div class="empty">${esHoy?"Hoy no hubo":"Ese día no hubo"} noticias USD de alto impacto.</div>`;
+  if(!x&&p&&!p.n_eventos)return`<div class="empty">No hay noticias USD de impacto alto en el calendario para ese día.</div>`;
+  if(x&&x.error)return`<div class="box warn"><span class="label">Informe no disponible</span><span>No se pudo generar (${esc(x.generado_local)}, intento ${x.intentos||1} de 2).${(x.intentos||1)<2?" Se vuelve a intentar en la próxima ejecución.":" Mira los avisos al pie de la página."}</span></div>`;
+  if(!x){
+    if(A.desde&&d.fecha<A.desde)return`<div class="empty">Sin informe: esta función empezó el ${fc(A.desde)}.</div>`;
+    const dia=p.objetivo_dia_local&&p.objetivo_dia_local!==d.fecha?" del "+fd(p.objetivo_dia_local):"";
+    return`<div class="box"><span class="label">${d.fecha<=hoy?"Pendiente":"Previsto"}</span><span>El informe se publica hacia las <b>${esc(p.objetivo_local)}</b> de Madrid${dia}${p.motivo?": "+esc(p.motivo):"."}</span>${p.eventos&&p.eventos.length?`<ul class="lst">${p.eventos.map(t=>"<li>"+esc(t)+"</li>").join("")}</ul>`:""}</div>`}
+  const t=x.tono||{},R=x.reaccion||{},RS=x.resto_semana||{},RP=x.rueda_prensa,E=x.expectativas;
+  let h=`<div class="ai-cab">${tonoPill(t.etiqueta||"neutral")}${x.fed?`<span class="pill p-info">Día con Fed</span>`:""}<span>Generado el ${esc(x.generado_local)} (Madrid)</span>${x.tardio?`<span class="pill p-warn" title="Previsto a las ${esc(x.objetivo_local)} de Madrid">tardío · previsto ${esc(x.objetivo_local)}</span>`:""}${x.coste_usd!=null?`<span class="label">${fmt(x.coste_usd,2)} $</span>`:""}</div>`;
+  if(x.titular)h+=`<p class="titular">${esc(x.titular)}</p>`;
+  h+=`<div class="box accent"><span class="label">Tono</span><span class="ai-frase">${esc(t.frase)}</span>${t.por_que?`<span style="color:var(--ink-2)">${esc(t.por_que)}</span>`:""}</div>`;
+  // Columna izquierda: qué salió, qué se esperaba, Fed
+  let L="";
+  if(x.eventos&&x.eventos.length)L+=`<div><span class="label">Lo publicado</span>${x.eventos.map(e=>`<div class="fase"><span class="t">${esc(e.hora_ny||"")}${e.hora_ny?" NY · ":""}${esc(e.titulo||"")}</span>${e.real||e.prevision||e.anterior?`<span class="d">${e.real?`Real <b>${esc(e.real)}</b>`:""}${e.prevision?` · previsión ${esc(e.prevision)}`:""}${e.anterior?` · anterior ${esc(e.anterior)}`:""}${e.revision?` · revisión ${esc(e.revision)}`:""}</span>`:""}${e.detalle_clave?`<span class="d">${esc(e.detalle_clave)}${fte(e.fuente)}</span>`:fte(e.fuente)?`<span class="d">${fte(e.fuente).slice(3)}</span>`:""}</div>`).join("")}</div>`;
+  if(E)L+=`<div class="box"><span class="label">Qué esperaba el mercado</span>${E.texto?`<span>${esc(E.texto)}${fte(E.fuente)}</span>`:""}${E.fedwatch_antes||E.fedwatch_despues?`<span style="color:var(--ink-2)"><b>FedWatch:</b> ${esc(E.fedwatch_antes||"—")} → ${esc(E.fedwatch_despues||"—")}</span>`:""}</div>`;
+  const DE=x.decision,CO=x.comunicado,PR=x.proyecciones;
+  if(DE)L+=`<div class="box"><span class="label">Decisión</span><span>${esc(DE.texto||"")}${fte(DE.fuente)}</span>${DE.descontado?`<span style="color:var(--ink-2)"><b>Descontado:</b> ${esc(DE.descontado)}</span>`:""}${DE.disidentes?`<span style="color:var(--ink-2)"><b>Disidentes:</b> ${esc(DE.disidentes)}</span>`:""}</div>`;
+  if(CO)L+=`<div class="box"><span class="label">Comunicado frente al anterior</span>${lst(CO.cambios)}${CO.lectura?`<span>${esc(CO.lectura)}${fte(CO.fuente)}</span>`:fte(CO.fuente)}</div>`;
+  if(PR)L+=`<div class="box"><span class="label">Proyecciones (SEP y dots)</span>${PR.dots?`<span>${esc(PR.dots)}</span>`:""}${PR.macro?`<span style="color:var(--ink-2)">${esc(PR.macro)}</span>`:""}${fte(PR.fuente)?`<span>${fte(PR.fuente).slice(3)}</span>`:""}</div>`;
+  if(RP&&(RP.hawkish||RP.dovish||RP.politica))L+=`<div><span class="label">Rueda de prensa / discurso${RP.momento?" · "+esc(RP.momento):""}</span><div class="frases" style="margin-top:6px">${[["hawkish","Hawkish"],["dovish","Dovish / contrapeso"],["politica","Política / institucional"]].filter(([k])=>RP[k]&&RP[k].length).map(([k,n])=>`<div class="box"><span class="label">${n}</span>${lst(RP[k])}</div>`).join("")}</div></div>`;
+  // Columna derecha: reacción por fases y resto de la semana
+  let Rr="";
+  const fases=[["fase1","Fase 1"],["fase2","Fase 2"],["cierre","Cierre"]].filter(([k])=>R[k]);
+  if(fases.length)Rr+=`<div><span class="label">Reacción del mercado por fases</span>${fases.map(([k,n])=>{const f=R[k],nv=f.niveles||{};
+    const chips=NIV.filter(([c])=>nv[c]!=null&&nv[c]!=="").map(([c,nm])=>`<span><b>${nm}</b>${esc(nv[c])}</span>`).join("");
+    return`<div class="fase"><span class="t">${n}${f.momento?" · "+esc(f.momento):""}</span>${f.texto?`<span class="d">${esc(f.texto)}${fte(f.fuente)}</span>`:""}${chips?`<div class="niv">${chips}</div>`:""}</div>`}).join("")}</div>`;
+  if(RS.lectura)Rr+=`<div class="box accent"><span class="label">Resto de la semana · EUR/USD</span><span>${esc(RS.lectura)}</span></div>`;
+  if(RS.eventos&&RS.eventos.length)Rr+=`<div><span class="label">Próximos eventos USD de impacto alto</span>${RS.eventos.map(e=>`<div class="fase"><span class="t">${esc(e.dia||"")}${e.hora_ny?" "+esc(e.hora_ny)+" NY":""} · ${esc(e.titulo||"")}</span>${e.consenso?`<span class="d">Consenso: ${esc(e.consenso)}${fte(e.fuente)}</span>`:""}</div>`).join("")}</div>`;
+  if(RS.escenarios&&RS.escenarios.length)Rr+=`<div style="display:flex;flex-direction:column;gap:8px"><span class="label">Escenarios${RS.escenarios[0].evento?" · "+esc(RS.escenarios[0].evento):""}</span>${RS.escenarios.map(s=>`<div class="ai-esc"><span><b>${esc(s.si||"")}</b></span>${s.lectura?`<span class="d">→ ${esc(s.lectura)}</span>`:""}${s.efecto?`<span>→ ${esc(s.efecto)}${fte(s.fuente)}</span>`:""}</div>`).join("")}</div>`;
+  if(x.no_disponible&&x.no_disponible.length)Rr+=`<div class="box warn"><span class="label">No disponible</span>${lst(x.no_disponible)}</div>`;
+  h+=`<div class="ai-grid"><div class="ai-col">${L}</div><div class="ai-col">${Rr}</div></div>`;
+  const F=(x.fuentes||[]).filter(f=>okUrl(f.url));
+  if(F.length)h+=`<details class="fuentes"><summary>Fuentes (${F.length})</summary><ul class="lst">${F.map(f=>`<li><a href="${esc(f.url.trim())}" target="_blank" rel="noopener">${esc(f.titulo||f.url)}</a></li>`).join("")}</ul></details>`;
+  h+=`<p class="foot">Las deducciones propias de la IA van marcadas como «Deducción». Solo con fines informativos: no es una recomendación de inversión.</p>`;
+  return`<div style="display:flex;flex-direction:column;gap:14px">${h}</div>`;
 }
 
 /* ---- correlaciones ---- */

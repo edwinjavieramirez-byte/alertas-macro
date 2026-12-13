@@ -10,6 +10,14 @@ Se ejecuta desde GitHub Actions (.github/workflows/agenda.yml) en tres modos (va
     Si no le toca nada, sale sin tocar nada (no llama a la API y no hace commit).
   - "cierre" (L-V tras el cierre de Nueva York, en verano y en invierno): precios, resultados que
     falten y resumen del día                                                                -> Claude Haiku
+  - "informe" (L-V por la noche, a las :10 y :40 de 21 a 04 UTC): solo el informe de alto impacto USD si está
+    pendiente y ya le toca. El workflow mira antes docs/datos.json y, si no toca, ni siquiera lanza el script.
+
+Informe de alto impacto USD (agenda/informes.json, uno por fecha de Nueva York)                -> Claude Sonnet
+  Todas las noticias USD de impacto alto del día (datos, decisiones de la Fed, discursos del presidente de la Fed):
+  qué esperaba el mercado, fuente primaria, reacción por fases, tono hawkish/dovish y resto de la semana.
+  Se genera a las 21:00 de Madrid o, si alguna noticia termina después, 45 min tras su fin, en la primera
+  ejecución (rápida, cierre o informe) que llegue a esa hora. Días sin noticias USD de impacto alto: sin IA.
 
 Además, en los modos completo y cierre (sin coste de API):
   - Validación del sesgo: las mismas reglas aplicadas a los 5 años de histórico (¿cuántas veces acierta?) y
@@ -38,6 +46,7 @@ import re
 import sys
 import traceback
 from datetime import date, datetime, timedelta, timezone
+from datetime import time as dtime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -1826,6 +1835,378 @@ def intradia_para_pagina(intr, ahora):
     return out
 
 
+# ----------------------------------------------------------------- informe de alto impacto USD
+# Un informe al día (por fecha de Nueva York) sobre TODAS las noticias USD de impacto alto: datos, decisiones de la
+# Fed y discursos del presidente de la Fed. Se publica a las 21:00 de Madrid (calculado cada día con TZ, nunca con
+# una hora UTC fija) o, si alguna noticia termina más tarde, 45 minutos después de que termine. Forex Factory no da
+# la hora de fin: se calcula con DURACION_EVENTO desde la hora de inicio. Los días sin noticias USD de impacto alto
+# no se llama a la IA (coste cero).
+INFORMES_FILE = Path(__file__).resolve().parent / "informes.json"
+INFORME_HORA = (21, 0)                    # hora de Madrid a la que se publica normalmente
+INFORME_MARGEN = timedelta(minutes=45)    # margen tras el fin de la última noticia, para que la prensa la haya cubierto
+INFORME_TARDIO = timedelta(minutes=60)    # si sale más de 1 h después de lo previsto, se marca «tardío»
+INFORME_MAX_INTENTOS = 2                  # si la API falla, se reintenta una vez en una ejecución posterior
+BUSQUEDAS_INFORME = {"fed": 15, "datos": 6}
+MAX_INFORMES = 400
+# Duración en minutos según el tipo (hora de inicio de Forex Factory, en hora de NY)
+DURACION_EVENTO = {"dato": 0, "fomc": 30, "rueda": 60, "discurso": 60}
+TIPO_ES = {"dato": "dato", "fomc": "decisión/comunicado de la Fed", "rueda": "rueda de prensa", "discurso": "discurso o comparecencia"}
+MARCA_JSON_INFORME = "Responde SOLO con un JSON válido"
+
+
+def tipo_evento_usd(titulo):
+    """dato (termina al publicarse) · fomc (comunicado/decisión, 30 min) · rueda (60 min) · discurso (60 min)."""
+    t = (titulo or "").lower()
+    if "press conference" in t:
+        return "rueda"
+    if "speaks" in t or "testif" in t or "testimony" in t:
+        return "discurso"
+    if ("fomc" in t and "minutes" not in t) or "federal funds rate" in t:
+        return "fomc"
+    return "dato"
+
+
+def es_evento_fed(e):
+    """FOMC (decisión, comunicado, proyecciones, rueda) o discurso del presidente de la Fed («Fed Chair…» /
+    «Fed Chairman…» en Forex Factory). Las actas cuentan como dato."""
+    t = (e.get("titulo_en") or "").lower()
+    tipo = tipo_evento_usd(t)
+    return tipo in ("fomc", "rueda") or (tipo == "discurso" and "fed chair" in t)
+
+
+def fecha_ny_de(e):
+    return datetime.fromisoformat(e["utc"]).astimezone(NY).date().isoformat()
+
+
+def eventos_alto_usd(calendario, fecha_ny):
+    return [e for e in calendario or [] if e.get("divisa") == "USD" and e.get("impacto") == "alto" and e.get("hora")
+            and e.get("utc") and fecha_ny_de(e) == fecha_ny]
+
+
+def fin_evento(e):
+    return datetime.fromisoformat(e["utc"]) + timedelta(minutes=DURACION_EVENTO[tipo_evento_usd(e.get("titulo_en"))])
+
+
+def plan_informe(calendario, fecha_ny):
+    """Cuándo toca el informe de ese día: 21:00 de Madrid o, si alguna noticia termina después, su fin + 45 min."""
+    evs = eventos_alto_usd(calendario, fecha_ny)
+    norma = datetime.combine(date.fromisoformat(fecha_ny), dtime(*INFORME_HORA), TZ).astimezone(timezone.utc)
+    objetivo, motivo = norma, None
+    if evs:
+        ultimo = max(evs, key=fin_evento)
+        fin = fin_evento(ultimo)
+        if fin > norma:
+            objetivo = fin + INFORME_MARGEN
+            motivo = (f'{ultimo["titulo"]} termina hacia las {fin.astimezone(NY):%H:%M} NY '
+                      f'({fin.astimezone(TZ):%H:%M} Madrid); se esperan 45 min de margen')
+    loc = objetivo.astimezone(TZ)
+    return {"fecha": fecha_ny, "objetivo_utc": objetivo.isoformat(), "objetivo_local": loc.strftime("%H:%M"),
+            "objetivo_dia_local": loc.date().isoformat(), "n_eventos": len(evs),
+            "fed": any(es_evento_fed(e) for e in evs), "motivo": motivo,
+            "eventos": [e["titulo"] for e in evs]}
+
+
+def informe_hecho(x):
+    return bool(x) and (not x.get("error") or x.get("intentos", 1) >= INFORME_MAX_INTENTOS)
+
+
+def fechas_semana(lunes_iso):
+    if not lunes_iso:
+        return []
+    l = date.fromisoformat(lunes_iso)
+    return [(l + timedelta(days=i)).isoformat() for i in range(5)]
+
+
+def planes_pendientes(calendario, lunes_iso, informes, ahora):
+    """Días (fecha de NY, de lunes a viernes, hasta hoy) sin informe hecho, con su plan. Solo desde el día en que
+    se activó la función, para no generar de golpe informes atrasados (y su coste)."""
+    hoy = ahora.astimezone(NY).date().isoformat()
+    desde = informes.get("desde") or hoy
+    fechas = set(fechas_semana(lunes_iso))
+    fechas |= {fecha_ny_de(e) for e in calendario or [] if e.get("divisa") == "USD" and e.get("impacto") == "alto"
+               and e.get("hora") and e.get("utc")}
+    out = []
+    for f in sorted(fechas):
+        if f > hoy or f < desde or date.fromisoformat(f).weekday() >= 5:
+            continue
+        if informe_hecho(informes.get("informes", {}).get(f)):
+            continue
+        out.append(plan_informe(calendario, f))
+    return out
+
+
+def texto_fotos_dia(intr, fecha_ny):
+    """Fotos propias de CNBC de ese día (hora NY y Madrid) para apoyar los niveles de cada fase."""
+    s = (intr or {}).get("sesiones", {}).get(fecha_ny) or {}
+    nombres = (("EURUSD", "EUR/USD"), ("DXY", "DXY"), ("US2Y", "2A EE. UU."), ("US10Y", "10A EE. UU."),
+               ("SPX", "S&P 500"), ("NDX", "Nasdaq 100"), ("ES", "fut. S&P"), ("NQ", "fut. Nasdaq"))
+    lineas = []
+    for f in s.get("snaps", []):
+        t = datetime.fromisoformat(f["t"])
+        p = f.get("p") or {}
+        partes = [f"{t.astimezone(NY):%H:%M} NY ({t.astimezone(TZ):%H:%M} Madrid)" + (f' [{f["marca"]}]' if f.get("marca") else "")]
+        partes += [f"{n} {p[k]}" for k, n in nombres if p.get(k) is not None]
+        lineas.append(" · ".join(partes))
+    return "\n".join(lineas[-30:]) or "no hay fotos propias de ese día"
+
+
+def linea_evento_ny(e):
+    t = datetime.fromisoformat(e["utc"])
+    tipo = tipo_evento_usd(e.get("titulo_en"))
+    fin = fin_evento(e)
+    dur = "" if tipo == "dato" else f' · termina hacia las {fin.astimezone(NY):%H:%M} NY (estimado)'
+    return (f'{e["id"]} :: {DIAS[t.astimezone(NY).weekday()].lower()} {t.astimezone(NY):%d/%m %H:%M} NY '
+            f'({t.astimezone(TZ):%H:%M} Madrid) · {e["titulo_en"]} [{TIPO_ES[tipo]}]{dur} · prev. {e.get("prevision") or "—"} · '
+            f'ant. {e.get("anterior") or "—"}' + (f' · REAL {e["real"]} (fuente: {e.get("fuente") or "—"})' if e.get("real") else ""))
+
+
+def _url_ok(u):
+    return isinstance(u, str) and re.match(r"https?://[^\s\"'<>]+$", u.strip() or "") is not None
+
+
+def _sanear(o):
+    """Quita URLs que no sean http(s) y deja fuera lo vacío (secciones que no aplican)."""
+    if isinstance(o, dict):
+        out = {}
+        for k, v in o.items():
+            if k in ("fuente", "url"):
+                v = v.strip() if _url_ok(v) else None
+            else:
+                v = _sanear(v)
+            if v not in (None, "", [], {}) and not (isinstance(v, str) and v.strip().lower() in ("null", "n/a", "—")):
+                out[k] = v
+        return out
+    if isinstance(o, list):
+        return [x for x in (_sanear(v) for v in o) if x not in (None, "", [], {})]
+    return o
+
+
+def validar_informe(n):
+    """Devuelve el informe saneado o None si le falta lo imprescindible (eventos y tono)."""
+    if not isinstance(n, dict):
+        return None
+    n = _sanear(n)
+    tono = n.get("tono")
+    if not isinstance(tono, dict) or not tono.get("frase") or not isinstance(n.get("eventos"), list) or not n["eventos"]:
+        return None
+    n["fuentes"] = [f for f in n.get("fuentes") or [] if isinstance(f, dict) and f.get("url")]
+    if not n["fuentes"]:
+        n.pop("fuentes")
+    et = str(tono.get("etiqueta") or "").strip().lower()
+    tono["etiqueta"] = et if et in ("hawkish", "neutral", "dovish") else "neutral"
+    for k in ("decision", "comunicado", "proyecciones", "rueda_prensa", "reaccion", "resto_semana", "expectativas"):
+        if k in n and not isinstance(n[k], dict):
+            n.pop(k)
+    return n
+
+
+def prompt_informe(datos, intr, plan, ahora):
+    calendario = datos.get("calendario") or []
+    fecha = plan["fecha"]
+    f = date.fromisoformat(fecha)
+    evs = eventos_alto_usd(calendario, fecha)
+    fed = plan["fed"]
+    busq = BUSQUEDAS_INFORME["fed" if fed else "datos"]
+    despues = [e for e in calendario if e.get("divisa") == "USD" and e.get("impacto") == "alto" and e.get("hora")
+               and e.get("utc") and fecha_ny_de(e) > fecha]
+    dif = int((datetime.combine(f, dtime(12), TZ).utcoffset() - datetime.combine(f, dtime(12), NY).utcoffset()).total_seconds() // 3600)
+    tipo_dia = ("DÍA CON FED (FOMC o presidente de la Fed): sigue el método completo." if fed else
+                "DÍA SOLO CON DATOS: misma lógica adaptada; omite \"decision\", \"comunicado\", \"proyecciones\" y \"rueda_prensa\" "
+                "salvo que haya un discurso relevante.")
+    paso3 = ("comunicado en federalreserve.gov comparado con el comunicado anterior (qué frases cambian) y SEP / dot plot"
+             if fed else "la nota oficial de cada dato (BLS, BEA, ISM, Census…)")
+    paso4 = ("4. Rueda de prensa o discurso con varias fuentes en directo: CNBC, Yahoo Finance live, Reuters instant view, "
+             "Bloomberg, XTB live, FXStreet, investinglive, Forex Factory/FirstSquawk. Clasifica las frases del presidente "
+             "de la Fed en tres bloques: hawkish, dovish / contrapeso y política / institucional." if fed else
+             "4. Si hubo un discurso de impacto alto, sus frases clave en \"rueda_prensa\"; si no, omítelo.")
+    fomc_exp = (" Para el FOMC: probabilidad descontada de la decisión, mediana de dots esperada, probabilidad de la "
+                "siguiente reunión y número de disidentes esperado." if any(tipo_evento_usd(e["titulo_en"]) == "fomc" for e in evs) else "")
+    return busq, f"""Es {fecha_es(ahora)} (Madrid), {ahora.astimezone(NY):%H:%M} en Nueva York. Prepara el INFORME DE ALTO IMPACTO USD del
+{DIAS[f.weekday()].lower()} {f:%d/%m/%Y} (fecha de Nueva York) para Edwin, que opera EUR/USD en la sesión de Nueva York.
+{tipo_dia}
+
+EXCEPCIÓN A LA NORMA DE HORAS: en este informe las horas van en hora de Nueva York (NY), la de su mercado; añade la
+de Madrid entre paréntesis solo cuando ayude. Ese día Madrid va {dif} h por delante de NY.
+
+NOTICIAS USD DE IMPACTO ALTO DE ESE DÍA (Forex Factory; id :: hora · título · previsión · anterior · real si ya lo tenemos):
+{chr(10).join(linea_evento_ny(e) for e in evs)}
+
+FOTOS PROPIAS DEL MERCADO ESE DÍA (CNBC, tomadas por la agenda; sirven de apoyo para los niveles de cada fase; cítalas
+como «fotos propias (CNBC)» y, si una fuente da otra cifra, explica que son momentos distintos):
+{texto_fotos_dia(intr, fecha)}
+
+PRÓXIMOS EVENTOS USD DE IMPACTO ALTO YA EN EL CALENDARIO (resto de esta semana; los de la semana siguiente, búscalos):
+{chr(10).join(linea_evento_ny(e) for e in despues) or "ninguno más esta semana"}
+
+MÉTODO (en este orden; máx. {busq} búsquedas):
+1. Eventos del día: real frente a previsión y anterior, con revisiones; el detalle clave (subyacente mensual del IPC,
+   salarios del NFP, componentes que importan…).
+2. Qué esperaba el mercado ANTES del evento (sin esto no se puede juzgar el tono): previas, consenso, lo descontado
+   (CME FedWatch) y qué se consideraba hawkish o dovish de antemano.{fomc_exp}
+3. Fuente primaria: {paso3}.
+{paso4}
+5. Reacción del mercado POR FASES (el comunicado y la rueda, o el dato y el resto de la sesión, pueden ir en sentidos
+   opuestos: no los mezcles). Fase 1: reacción al dato o al comunicado. Fase 2: durante la rueda de prensa o el
+   discurso (en días solo con datos, el resto de la sesión). Niveles en cada fase: DXY, EUR/USD, bono 2A, bono 10A,
+   S&P 500 / Nasdaq y oro. Niveles de cierre si ya existen; lo que falte, a "no_disponible".
+6. Tono en UNA sola frase (ejemplo: «subida hawkish, presidente que no quiso echar más leña»).
+7. Resto de la semana: próximos eventos USD de alto impacto con su consenso (los que quedan de esta semana y los de
+   la semana siguiente). Para el más importante, escenarios condicionales «si sale X → el mercado lee Y → dólar /
+   EUR/USD hacia tal nivel», con niveles citados en las fuentes. Cambio en las probabilidades de la próxima reunión
+   de la Fed tras lo de hoy.
+
+REGLAS:
+- Español directo, sin relleno. Sin recomendaciones de compra o venta.
+- Ninguna cifra inventada: cada dato importante con la URL de donde sale (campo "fuente"). Lo que no encuentres va a
+  "no_disponible", no se rellena.
+- Tus deducciones propias empiezan por «Deducción:».
+- Si dos fuentes se contradicen, explica que corresponden a momentos distintos (y cuáles).
+- Omite las claves que no apliquen (no las dejes vacías).
+
+{MARCA_JSON_INFORME} (sin texto antes ni después) con esta estructura:
+{{
+ "titular": "máx. 14 palabras: lo esencial del día",
+ "eventos": [{{"id": "id exacto de la lista (lo que va antes de ' :: ')", "titulo": "en español", "hora_ny": "HH:MM",
+              "real": "valor", "prevision": "valor", "anterior": "valor", "revision": "revisión del anterior o null",
+              "detalle_clave": "máx. 30 palabras", "fuente": "URL"}}],
+ "expectativas": {{"texto": "máx. 70 palabras: qué esperaba el mercado y qué se consideraba hawkish o dovish de antemano",
+                  "fedwatch_antes": "probabilidades de la próxima reunión antes", "fedwatch_despues": "y después",
+                  "fuente": "URL"}},
+ "decision": {{"texto": "decisión y votación (máx. 40 palabras)", "descontado": "lo que descontaba el mercado",
+              "disidentes": "quién y en qué sentido, frente a los esperados", "fuente": "URL"}},
+ "comunicado": {{"cambios": ["máx. 5 cambios frente al comunicado anterior, 25 palabras cada uno"],
+                "lectura": "máx. 30 palabras", "fuente": "URL"}},
+ "proyecciones": {{"dots": "mediana de dots frente a la esperada y a la anterior (máx. 35 palabras)",
+                  "macro": "cambios en PIB, paro y PCE (máx. 35 palabras)", "fuente": "URL"}},
+ "rueda_prensa": {{"momento": "HH:MM-HH:MM NY",
+                  "hawkish": [{{"frase": "cita o paráfrasis (máx. 30 palabras)", "fuente": "URL"}}],
+                  "dovish": [{{"frase": "…", "fuente": "URL"}}], "politica": [{{"frase": "…", "fuente": "URL"}}]}},
+ "reaccion": {{"fase1": {{"momento": "HH:MM-HH:MM NY: qué la provoca", "texto": "máx. 40 palabras",
+                        "niveles": {{"DXY": "valor y cambio", "EURUSD": "…", "US2Y": "…", "US10Y": "…", "SPX": "…",
+                                    "NDX": "…", "ORO": "…"}}, "fuente": "URL"}},
+              "fase2": {{"momento": "…", "texto": "…", "niveles": {{}}, "fuente": "URL"}},
+              "cierre": {{"momento": "cierre de NY", "texto": "…", "niveles": {{}}, "fuente": "URL"}}}},
+ "tono": {{"etiqueta": "hawkish | neutral | dovish", "frase": "una sola frase", "por_que": "máx. 40 palabras"}},
+ "resto_semana": {{"lectura": "máx. 70 palabras: cómo puede interpretar el mercado lo de hoy en lo que queda de semana, con foco en EUR/USD",
+                  "eventos": [{{"dia": "jueves 11/12", "hora_ny": "HH:MM", "titulo": "…", "consenso": "…", "fuente": "URL"}}],
+                  "escenarios": [{{"evento": "…", "si": "si sale X", "lectura": "el mercado lee Y",
+                                  "efecto": "dólar / EUR/USD hacia tal nivel", "fuente": "URL"}}]}},
+ "fuentes": [{{"titulo": "medio y título breve", "url": "URL"}}],
+ "no_disponible": ["lo que no has podido comprobar"]
+}}"""
+
+
+def generar_informe(datos, intr, plan, ahora):
+    """Claude Sonnet con búsqueda web. Si el JSON sale roto, se recompone una vez con el texto ya investigado
+    (modelo barato, sin buscar otra vez). Devuelve (informe o None, coste en $)."""
+    busq, prompt = prompt_informe(datos, intr, plan, ahora)
+    n0 = len(GASTOS)
+    texto = llamar_claude(prompt, max_tokens=16000, busquedas=busq, modelo=MODELO_SEMANAL,
+                          tarea="informe alto impacto USD", esfuerzo="medium")
+    inf = validar_informe(extraer_json(texto))
+    if inf is None and texto:
+        aviso("El informe de alto impacto salió incompleto: se recompone una vez con lo ya investigado")
+        pedido = prompt[prompt.index(MARCA_JSON_INFORME):]
+        inf = validar_informe(extraer_json(llamar_claude(
+            f"Información ya investigada para el informe de alto impacto USD del {plan['fecha']}:\n{texto[-40000:]}\n\n"
+            f"Con esa información (no inventes nada que no esté ahí) y estos eventos:\n"
+            f"{chr(10).join(linea_evento_ny(e) for e in eventos_alto_usd(datos.get('calendario'), plan['fecha']))}\n\n{pedido}",
+            max_tokens=12000, modelo=MODELO_DIARIO, tarea="recomponer informe")))
+    return inf, round(sum(g["usd"] for g in GASTOS[n0:]), 4)
+
+
+def tarea_informe(datos, intr, informes, ahora):
+    """Genera lo que toque: como mucho UN informe con IA por ejecución y todos los «sin noticias» que hayan vencido.
+    Devuelve True si ha cambiado algo."""
+    informes.setdefault("informes", {})
+    if not informes.get("desde"):
+        informes["desde"] = ahora.astimezone(NY).date().isoformat()
+    calendario = datos.get("calendario") or []
+    lunes_iso = (datos.get("semana") or {}).get("lunes")
+    cambios, con_ia = False, False
+    for plan in planes_pendientes(calendario, lunes_iso, informes, ahora):
+        objetivo = datetime.fromisoformat(plan["objetivo_utc"])
+        if ahora < objetivo:
+            continue
+        f = plan["fecha"]
+        base = {"fecha": f, "generado": ahora.isoformat(), "generado_local": ahora.astimezone(TZ).strftime("%d/%m %H:%M"),
+                "objetivo_local": plan["objetivo_local"], "tardio": ahora - objetivo > INFORME_TARDIO}
+        if not plan["n_eventos"]:
+            informes["informes"][f] = {**base, "sin_eventos": True, "tardio": False}
+            print(f"Informe de alto impacto del {f}: sin noticias USD de impacto alto (sin IA)")
+            cambios = True
+            continue
+        if con_ia or SIN_CLAUDE:
+            continue
+        con_ia = True
+        previo = informes["informes"].get(f) or {}
+        try:
+            inf, coste = generar_informe(datos, intr, plan, ahora)
+        except Exception as e:
+            inf, coste = None, 0.0
+            aviso(f"Error en el informe de alto impacto ({e})")
+        if inf:
+            inf.update(base)
+            inf.update({"fed": plan["fed"], "busquedas_max": BUSQUEDAS_INFORME["fed" if plan["fed"] else "datos"],
+                        "coste_usd": coste, "motivo_hora": plan["motivo"]})
+            informes["informes"][f] = inf
+            print(f"Informe de alto impacto del {f} generado ({coste:.3f} $)" + (" · tardío" if base["tardio"] else ""))
+        else:
+            informes["informes"][f] = {**base, "error": True, "intentos": previo.get("intentos", 0) + 1, "coste_usd": coste}
+            aviso(f"No se pudo generar el informe de alto impacto del {f} (intento {previo.get('intentos', 0) + 1} de {INFORME_MAX_INTENTOS})")
+        cambios = True
+    for f in sorted(informes["informes"])[:-MAX_INFORMES]:
+        del informes["informes"][f]
+    return cambios
+
+
+def alto_impacto_para_pagina(datos, informes, ahora):
+    """La semana mostrada y la anterior (de lunes a viernes, fecha de NY): plan y, si ya existe, el informe.
+    proximo_utc: el siguiente informe pendiente; lo lee el workflow para no lanzar el script si no toca nada."""
+    calendario = datos.get("calendario") or []
+    lunes_iso = (datos.get("semana") or {}).get("lunes")
+    if not lunes_iso:
+        return None
+    previa = (date.fromisoformat(lunes_iso) - timedelta(days=7)).isoformat()
+    hechos = informes.get("informes", {})
+    dias = []
+    for f in fechas_semana(previa) + fechas_semana(lunes_iso):
+        x = hechos.get(f)
+        dia = {"fecha": f, "semana": "anterior" if f < lunes_iso else "actual", "informe": x}
+        if f >= lunes_iso:
+            dia["plan"] = plan_informe(calendario, f)
+        if x or f >= lunes_iso:
+            dias.append(dia)
+    pend = planes_pendientes(calendario, lunes_iso, informes, ahora)
+    futuros = [(datetime.fromisoformat(p["objetivo_utc"]), p) for p in pend]
+    hoy = ahora.astimezone(NY).date()
+    for f in fechas_semana(lunes_iso):         # los días que aún no han llegado también cuentan para proximo_utc
+        if f > hoy.isoformat() and f >= (informes.get("desde") or f) and not informe_hecho(hechos.get(f)):
+            p = plan_informe(calendario, f)
+            futuros.append((datetime.fromisoformat(p["objetivo_utc"]), p))
+    prox = min(futuros, key=lambda x: x[0])[1] if futuros else None
+    return {"desde": informes.get("desde"), "dias": dias,
+            "proximo_utc": prox["objetivo_utc"] if prox else None, "proximo_fecha": prox["fecha"] if prox else None}
+
+
+def actualizar_informes(datos, intr, ahora, generar=True):
+    """Carga informes.json, genera lo que toque y deja en datos el bloque de la página. Devuelve True si cambió algo."""
+    informes = cargar_json(INFORMES_FILE, {})
+    cambios = False
+    if generar:
+        try:
+            cambios = tarea_informe(datos, intr, informes, ahora)
+        except Exception as e:
+            aviso(f"Error en el informe de alto impacto ({e})")
+    if cambios or not INFORMES_FILE.exists():
+        guardar_json(INFORMES_FILE, informes, compacto=True)
+    try:
+        datos["alto_impacto"] = alto_impacto_para_pagina(datos, informes, ahora)
+    except Exception as e:
+        aviso(f"Error preparando el informe de alto impacto para la página ({e})")
+    return cambios
+
+
 # ----------------------------------------------------------------- modos rápido y cierre
 def modo_rapido(datos_prev, ahora, lunes):
     """Cada 5 minutos (L-V). Solo escribe (y por tanto solo hay commit) si ha hecho algo:
@@ -1881,6 +2262,10 @@ def modo_rapido(datos_prev, ahora, lunes):
             aviso(f"Error obteniendo resultados ({e})")
         cambios = True
 
+    # 4) Informe de alto impacto USD: a las 21:00 de Madrid o 45 min después de la última noticia del día
+    if actualizar_informes(datos_prev, intr, ahora):
+        cambios = True
+
     if not cambios:
         print("Nada que hacer en esta ejecución: no se toca nada")
         return
@@ -1897,6 +2282,24 @@ def modo_rapido(datos_prev, ahora, lunes):
     guardar_json(DATOS_FILE, datos, compacto=True)        # se guarda aunque no encuentre nada: lleva los intentos
     guardar_json(INTRADIA_FILE, intr, compacto=True)
     print("datos.json actualizado")
+
+
+def modo_informe(datos_prev, ahora, lunes):
+    """Solo el informe de alto impacto USD (ejecuciones de la noche y cierres que no tocan). Si no hay ningún
+    informe pendiente y en hora, sale sin tocar nada (no llama a la API y no hay commit)."""
+    intr = cargar_json(INTRADIA_FILE, {})
+    if not actualizar_informes(datos_prev, intr, ahora):
+        print("No toca ningún informe de alto impacto: no se toca nada")
+        return
+    local = ahora.astimezone(TZ)
+    datos = datos_prev
+    datos["generado"] = ahora.isoformat()
+    datos["generado_local"] = local.strftime("%d/%m/%Y %H:%M")
+    control = datos.setdefault("_control", {})
+    datos["coste"] = registrar_coste(control, local.date(), lunes)
+    datos["diagnostico"] = list(dict.fromkeys((datos.get("diagnostico") or []) + DIAGNOSTICO))[-12:]
+    guardar_json(DATOS_FILE, datos, compacto=True)
+    print("datos.json actualizado (informe de alto impacto)")
 
 
 def toca_cierre(control, ahora):
@@ -1924,8 +2327,14 @@ def main():
     if MODO == "rapido":
         modo_rapido(datos_prev, ahora, lunes)
         return
+    if MODO == "informe":
+        modo_informe(datos_prev, ahora, lunes)
+        return
     control = datos_prev.get("_control", {})
     if MODO == "cierre" and not toca_cierre(control, ahora):
+        # El cierre ya está hecho o aún no toca, pero el informe de alto impacto puede estar pendiente
+        # (en invierno, el FOMC con rueda de prensa lo deja para las 21:15 UTC)
+        modo_informe(datos_prev, ahora, lunes)
         return
     control.pop("cot_descargado", None)          # restos de la versión con COT
     historico = cargar_json(HISTORICO_FILE, {})
@@ -1935,6 +2344,8 @@ def main():
     nueva_semana = semana_prev != lunes.isoformat()
     archivo_prev = None
     if semana_prev and nueva_semana:
+        # Antes de archivar: el informe de alto impacto que pudiera quedar pendiente de la semana que termina
+        actualizar_informes(datos_prev, cargar_json(INTRADIA_FILE, {}), ahora)
         archivo_prev = {k: v for k, v in datos_prev.items() if not k.startswith("_")}
         guardar_json(SEMANAS_DIR / f"{semana_prev}.json", archivo_prev, compacto=True)
         print(f"Semana {semana_prev} archivada")
@@ -2068,6 +2479,9 @@ def main():
         if texto:
             datos["nota_dia"] = {"texto": limpiar(texto), "generada": local.strftime("%d/%m %H:%M"), "fecha": hoy.isoformat()}
             control["nota_dia_cierre"] = hoy.isoformat()
+
+    # 7b) Informe de alto impacto USD (si ya toca) y su bloque en la página
+    actualizar_informes(datos, intr, ahora)
 
     # 8) Coste real de la API (se acumula por semana y en total)
     datos["coste"] = registrar_coste(control, hoy, lunes)
