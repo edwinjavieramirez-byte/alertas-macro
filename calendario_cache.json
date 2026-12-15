@@ -1,5 +1,5 @@
 {
- "descargado": "2026-12-15T21:25:38.684399+00:00",
+ "descargado": "2026-12-15T23:30:44.172632+00:00",
  "eventos": [
   {
    "title": "BusinessNZ Services Index",
@@ -638,7 +638,7 @@
    "country": "USD",
    "date": "2026-12-16T09:45:00-05:00",
    "impact": "Low",
-   "forecast": "54.4",
+   "forecast": "54.5",
    "previous": "54.7"
   },
   {
@@ -654,7 +654,7 @@
    "country": "USD",
    "date": "2026-12-16T10:00:00-05:00",
    "impact": "Low",
-   "forecast": "26",
+   "forecast": "25",
    "previous": "25"
   },
   {
@@ -762,6 +762,14 @@
    "previous": "4.00%"
   },
   {
+   "title": "BOE Inflation Letter",
+   "country": "GBP",
+   "date": "2026-12-17T07:00:00-05:00",
+   "impact": "Low",
+   "forecast": "",
+   "previous": ""
+  },
+  {
    "title": "Main Refinancing Rate",
    "country": "EUR",
    "date": "2026-12-17T08:15:00-05:00",
@@ -798,7 +806,7 @@
    "country": "CAD",
    "date": "2026-12-17T08:30:00-05:00",
    "impact": "Low",
-   "forecast": "",
+   "forecast": "-0.1%",
    "previous": "-0.2%"
   },
   {
@@ -862,7 +870,7 @@
    "country": "USD",
    "date": "2026-12-17T10:00:00-05:00",
    "impact": "Low",
-   "forecast": "-0.1%",
+   "forecast": "0.2%",
    "previous": "-4.7%"
   },
   {
@@ -870,7 +878,7 @@
    "country": "USD",
    "date": "2026-12-17T10:30:00-05:00",
    "impact": "Low",
-   "forecast": "",
+   "forecast": "-43B",
    "previous": "-23B"
   },
   {
@@ -1014,7 +1022,7 @@
    "country": "USD",
    "date": "2026-12-18T08:30:00-05:00",
    "impact": "Low",
-   "forecast": "-327B",
+   "forecast": "-328B",
    "previous": "-246B"
   },
   {
