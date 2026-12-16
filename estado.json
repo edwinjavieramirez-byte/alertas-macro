@@ -94,29 +94,5 @@
  },
  "preny_enviado": "2026-12-16",
  "prefra_enviado": "2026-12-16",
- "reacciones": {
-  "2026-12-16T13:30:00+00:00": {
-   "hora": "2026-12-16T13:30:00+00:00",
-   "eventos": [
-    "🔴🇺🇸 14:30 · USD · Core Retail Sales m/m (previsto -0.1% · anterior 0.6%)",
-    "🔴🇺🇸 14:30 · USD · Retail Sales m/m (previsto 0.0% · anterior 0.2%)"
-   ],
-   "foto": {
-    "US2Y": 4.7,
-    "US10Y": 4.873,
-    "DE10Y": 3.111,
-    "JP10Y": 2.577,
-    "DXY": 106.32,
-    "EURUSD": 1.0703,
-    "USDJPY": 162.05,
-    "GER40": 25009.78,
-    "VIX": 24.35,
-    "SPF": 6995.0,
-    "NQF": 26332.5,
-    "WTI": 78.17,
-    "ORO": 3659.0
-   },
-   "enviada": true
-  }
- }
+ "reacciones": {}
 }
