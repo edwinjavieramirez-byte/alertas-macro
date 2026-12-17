@@ -95,7 +95,7 @@
    "USDJPY@160.0": "arriba"
   }
  },
- "preny_enviado": "2026-12-16",
+ "preny_enviado": "2026-12-17",
  "prefra_enviado": "2026-12-17",
  "reacciones": {
   "2026-12-17T13:15:00+00:00": {
@@ -141,7 +141,7 @@
     "WTI": 81.22,
     "ORO": 3703.0
    },
-   "enviada": false
+   "enviada": true
   }
  }
 }
