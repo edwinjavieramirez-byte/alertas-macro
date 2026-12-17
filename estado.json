@@ -104,19 +104,19 @@
     "🔴🇪🇺 14:15 · EUR · Monetary Policy Statement (previsto — · anterior —)"
    ],
    "foto": {
-    "US2Y": 4.757,
+    "US2Y": 4.759,
     "US10Y": 4.953,
-    "DE10Y": 3.148,
+    "DE10Y": 3.1461,
     "JP10Y": 2.684,
-    "DXY": 106.158,
+    "DXY": 106.136,
     "EURUSD": 1.0712,
-    "USDJPY": 161.25,
-    "GER40": 25113.25,
+    "USDJPY": 161.19,
+    "GER40": 25101.57,
     "VIX": 21.86,
-    "SPF": 7120.25,
-    "NQF": 27008.75,
-    "WTI": 80.62,
-    "ORO": 3704.4
+    "SPF": 7123.25,
+    "NQF": 27024.25,
+    "WTI": 80.81,
+    "ORO": 3710.8
    },
    "enviada": false
   }
