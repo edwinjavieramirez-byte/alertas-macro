@@ -61,7 +61,8 @@
   "USD|Core Retail Sales m/m|2026-12-16T08:30:00-05:00",
   "USD|Retail Sales m/m|2026-12-16T08:30:00-05:00",
   "EUR|Main Refinancing Rate|2026-12-17T08:15:00-05:00",
-  "EUR|Monetary Policy Statement|2026-12-17T08:15:00-05:00"
+  "EUR|Monetary Policy Statement|2026-12-17T08:15:00-05:00",
+  "EUR|ECB Press Conference|2026-12-17T08:45:00-05:00"
  ],
  "resumen_enviado": "2026-12-17",
  "mercado": {
@@ -117,6 +118,28 @@
     "NQF": 27024.25,
     "WTI": 80.81,
     "ORO": 3710.8
+   },
+   "enviada": true
+  },
+  "2026-12-17T13:45:00+00:00": {
+   "hora": "2026-12-17T13:45:00+00:00",
+   "eventos": [
+    "🔴🇪🇺 14:45 · EUR · ECB Press Conference (previsto — · anterior —)"
+   ],
+   "foto": {
+    "US2Y": 4.766,
+    "US10Y": 4.949,
+    "DE10Y": 3.1594,
+    "JP10Y": 2.684,
+    "DXY": 106.177,
+    "EURUSD": 1.0709,
+    "USDJPY": 161.35,
+    "GER40": 25138.81,
+    "VIX": 22.1,
+    "SPF": 7121.5,
+    "NQF": 27008.75,
+    "WTI": 80.99,
+    "ORO": 3707.6
    },
    "enviada": false
   }
