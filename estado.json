@@ -59,7 +59,9 @@
   "USD|Core PPI m/m|2026-12-15T08:30:00-05:00",
   "USD|PPI m/m|2026-12-15T08:30:00-05:00",
   "USD|Core Retail Sales m/m|2026-12-16T08:30:00-05:00",
-  "USD|Retail Sales m/m|2026-12-16T08:30:00-05:00"
+  "USD|Retail Sales m/m|2026-12-16T08:30:00-05:00",
+  "EUR|Main Refinancing Rate|2026-12-17T08:15:00-05:00",
+  "EUR|Monetary Policy Statement|2026-12-17T08:15:00-05:00"
  ],
  "resumen_enviado": "2026-12-17",
  "mercado": {
@@ -94,5 +96,29 @@
  },
  "preny_enviado": "2026-12-16",
  "prefra_enviado": "2026-12-17",
- "reacciones": {}
+ "reacciones": {
+  "2026-12-17T13:15:00+00:00": {
+   "hora": "2026-12-17T13:15:00+00:00",
+   "eventos": [
+    "🔴🇪🇺 14:15 · EUR · Main Refinancing Rate (previsto 2.90% · anterior 2.65%)",
+    "🔴🇪🇺 14:15 · EUR · Monetary Policy Statement (previsto — · anterior —)"
+   ],
+   "foto": {
+    "US2Y": 4.757,
+    "US10Y": 4.955,
+    "DE10Y": 3.1523,
+    "JP10Y": 2.684,
+    "DXY": 106.101,
+    "EURUSD": 1.0717,
+    "USDJPY": 161.13,
+    "GER40": 25134.45,
+    "VIX": 21.91,
+    "SPF": 7124.25,
+    "NQF": 27029.75,
+    "WTI": 80.52,
+    "ORO": 3703.3
+   },
+   "enviada": false
+  }
+ }
 }
