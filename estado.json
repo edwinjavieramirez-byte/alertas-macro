@@ -100,25 +100,5 @@
  },
  "preny_enviado": "2026-12-17",
  "prefra_enviado": "2026-12-18",
- "reacciones": {
-  "2026-12-18T06:30:00+00:00": {
-   "hora": "2026-12-18T06:30:00+00:00",
-   "eventos": [
-    "🔴🇯🇵 07:30 · JPY · BOJ Press Conference (previsto — · anterior —)"
-   ],
-   "foto": {
-    "US2Y": 4.798,
-    "US10Y": 4.979,
-    "JP10Y": 2.696,
-    "DXY": 105.825,
-    "EURUSD": 1.0743,
-    "USDJPY": 160.81,
-    "SPF": 7226.5,
-    "NQF": 27396.0,
-    "WTI": 81.18,
-    "ORO": 3693.6
-   },
-   "enviada": true
-  }
- }
+ "reacciones": {}
 }
