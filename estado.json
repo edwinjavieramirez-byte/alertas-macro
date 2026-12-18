@@ -101,26 +101,6 @@
  "preny_enviado": "2026-12-17",
  "prefra_enviado": "2026-12-18",
  "reacciones": {
-  "2026-12-18T03:30:00+00:00": {
-   "hora": "2026-12-18T03:30:00+00:00",
-   "eventos": [
-    "🔴🇯🇵 04:30 · JPY · BOJ Policy Rate (previsto <1.50% · anterior <1.25%)",
-    "🔴🇯🇵 04:30 · JPY · Monetary Policy Statement (previsto — · anterior —)"
-   ],
-   "foto": {
-    "US2Y": 4.807,
-    "US10Y": 4.985,
-    "JP10Y": 2.693,
-    "DXY": 105.966,
-    "EURUSD": 1.0731,
-    "USDJPY": 161.12,
-    "SPF": 7227.5,
-    "NQF": 27426.5,
-    "WTI": 81.32,
-    "ORO": 3696.1
-   },
-   "enviada": true
-  },
   "2026-12-18T06:30:00+00:00": {
    "hora": "2026-12-18T06:30:00+00:00",
    "eventos": [
