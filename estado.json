@@ -64,7 +64,8 @@
   "EUR|Monetary Policy Statement|2026-12-17T08:15:00-05:00",
   "EUR|ECB Press Conference|2026-12-17T08:45:00-05:00",
   "JPY|BOJ Policy Rate|2026-12-17T22:30:00-05:00",
-  "JPY|Monetary Policy Statement|2026-12-17T22:30:00-05:00"
+  "JPY|Monetary Policy Statement|2026-12-17T22:30:00-05:00",
+  "JPY|BOJ Press Conference|2026-12-18T01:30:00-05:00"
  ],
  "resumen_enviado": "2026-12-17",
  "mercado": {
@@ -78,8 +79,8 @@
     "n": 0
    },
    "JP10Y": {
-    "base": 2.66,
-    "n": 1
+    "base": 2.693,
+    "n": 0
    },
    "DE10Y": {
     "base": 3.1827,
@@ -119,6 +120,25 @@
     "ORO": 3696.1
    },
    "enviada": true
+  },
+  "2026-12-18T06:30:00+00:00": {
+   "hora": "2026-12-18T06:30:00+00:00",
+   "eventos": [
+    "🔴🇯🇵 07:30 · JPY · BOJ Press Conference (previsto — · anterior —)"
+   ],
+   "foto": {
+    "US2Y": 4.798,
+    "US10Y": 4.979,
+    "JP10Y": 2.695,
+    "DXY": 105.856,
+    "EURUSD": 1.074,
+    "USDJPY": 160.83,
+    "SPF": 7225.25,
+    "NQF": 27385.75,
+    "WTI": 81.33,
+    "ORO": 3691.3
+   },
+   "enviada": false
   }
  }
 }
