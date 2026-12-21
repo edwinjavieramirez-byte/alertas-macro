@@ -1,5 +1,5 @@
 {
- "descargado": "2026-12-21T08:45:36.990223+00:00",
+ "descargado": "2026-12-21T10:50:33.777392+00:00",
  "eventos": [
   {
    "title": "Private Sector Credit m/m",
@@ -64,6 +64,14 @@
    "impact": "Low",
    "forecast": "",
    "previous": ""
+  },
+  {
+   "title": "BOJ Core CPI y/y",
+   "country": "JPY",
+   "date": "2026-12-22T00:00:00-05:00",
+   "impact": "Low",
+   "forecast": "",
+   "previous": "2.3%"
   },
   {
    "title": "Current Account",
