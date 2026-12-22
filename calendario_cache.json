@@ -1,5 +1,5 @@
 {
- "descargado": "2026-12-22T07:20:32.598114+00:00",
+ "descargado": "2026-12-22T09:20:34.506866+00:00",
  "eventos": [
   {
    "title": "Private Sector Credit m/m",
@@ -106,14 +106,6 @@
    "previous": "0.4%"
   },
   {
-   "title": "Foreign Direct Investment ytd/y",
-   "country": "CNY",
-   "date": "2026-12-22T02:02:00-05:00",
-   "impact": "Low",
-   "forecast": "",
-   "previous": "-2.4%"
-  },
-  {
    "title": "ADP Weekly Employment Change",
    "country": "USD",
    "date": "2026-12-22T08:15:00-05:00",
@@ -168,6 +160,14 @@
    "impact": "Low",
    "forecast": "",
    "previous": ""
+  },
+  {
+   "title": "Foreign Direct Investment ytd/y",
+   "country": "CNY",
+   "date": "2026-12-23T02:02:00-05:00",
+   "impact": "Low",
+   "forecast": "",
+   "previous": "-2.4%"
   },
   {
    "title": "UBS Economic Expectations",
