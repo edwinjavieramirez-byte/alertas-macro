@@ -65,7 +65,9 @@
   "EUR|ECB Press Conference|2026-12-17T08:45:00-05:00",
   "JPY|BOJ Policy Rate|2026-12-17T22:30:00-05:00",
   "JPY|Monetary Policy Statement|2026-12-17T22:30:00-05:00",
-  "JPY|BOJ Press Conference|2026-12-18T01:30:00-05:00"
+  "JPY|BOJ Press Conference|2026-12-18T01:30:00-05:00",
+  "USD|Core PCE Price Index m/m|2026-12-23T08:30:00-05:00",
+  "USD|Final GDP q/q|2026-12-23T08:30:00-05:00"
  ],
  "resumen_enviado": "2026-12-23",
  "mercado": {
@@ -100,5 +102,29 @@
  },
  "preny_enviado": "2026-12-22",
  "prefra_enviado": "2026-12-23",
- "reacciones": {}
+ "reacciones": {
+  "2026-12-23T13:30:00+00:00": {
+   "hora": "2026-12-23T13:30:00+00:00",
+   "eventos": [
+    "🔴🇺🇸 14:30 · USD · Core PCE Price Index m/m (previsto 0.2% · anterior 0.3%)",
+    "🔴🇺🇸 14:30 · USD · Final GDP q/q (previsto 4.3% · anterior 4.3%)"
+   ],
+   "foto": {
+    "US2Y": 4.852,
+    "US10Y": 5.02,
+    "DE10Y": 3.2511,
+    "JP10Y": 2.738,
+    "DXY": 106.32,
+    "EURUSD": 1.0678,
+    "USDJPY": 161.78,
+    "GER40": 26326.98,
+    "VIX": 17.12,
+    "SPF": 7399.25,
+    "NQF": 27832.0,
+    "WTI": 81.93,
+    "ORO": 3617.0
+   },
+   "enviada": false
+  }
+ }
 }
