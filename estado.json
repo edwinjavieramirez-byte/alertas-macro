@@ -102,29 +102,5 @@
  },
  "preny_enviado": "2026-12-23",
  "prefra_enviado": "2026-12-23",
- "reacciones": {
-  "2026-12-23T13:30:00+00:00": {
-   "hora": "2026-12-23T13:30:00+00:00",
-   "eventos": [
-    "🔴🇺🇸 14:30 · USD · Core PCE Price Index m/m (previsto 0.2% · anterior 0.3%)",
-    "🔴🇺🇸 14:30 · USD · Final GDP q/q (previsto 4.3% · anterior 4.3%)"
-   ],
-   "foto": {
-    "US2Y": 4.852,
-    "US10Y": 5.022,
-    "DE10Y": 3.2525,
-    "JP10Y": 2.739,
-    "DXY": 106.337,
-    "EURUSD": 1.0676,
-    "USDJPY": 161.76,
-    "GER40": 26317.95,
-    "VIX": 17.12,
-    "SPF": 7397.75,
-    "NQF": 27830.0,
-    "WTI": 81.94,
-    "ORO": 3611.9
-   },
-   "enviada": true
-  }
- }
+ "reacciones": {}
 }
