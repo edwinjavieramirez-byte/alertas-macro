@@ -1,5 +1,5 @@
 {
- "descargado": "2026-12-23T11:50:30.463581+00:00",
+ "descargado": "2026-12-23T13:50:34.513962+00:00",
  "eventos": [
   {
    "title": "Private Sector Credit m/m",
@@ -242,6 +242,14 @@
    "previous": "0.3%"
   },
   {
+   "title": "Unemployment Claims",
+   "country": "USD",
+   "date": "2026-12-23T08:30:00-05:00",
+   "impact": "Low",
+   "forecast": "190K",
+   "previous": "181K"
+  },
+  {
    "title": "New Home Sales",
    "country": "USD",
    "date": "2026-12-23T10:00:00-05:00",
@@ -304,14 +312,6 @@
    "impact": "Holiday",
    "forecast": "",
    "previous": ""
-  },
-  {
-   "title": "Unemployment Claims",
-   "country": "USD",
-   "date": "2026-12-24T08:30:00-05:00",
-   "impact": "Low",
-   "forecast": "190K",
-   "previous": "181K"
   },
   {
    "title": "Bank Holiday",
