@@ -75,11 +75,11 @@
  "mercado": {
   "escalones": {
    "US2Y": {
-    "base": 4.865,
+    "base": 4.858,
     "n": 0
    },
    "US10Y": {
-    "base": 5.028,
+    "base": 5.032,
     "n": 0
    },
    "JP10Y": {
