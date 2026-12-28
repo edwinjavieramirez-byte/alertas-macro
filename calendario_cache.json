@@ -1,5 +1,5 @@
 {
- "descargado": "2026-12-28T21:10:33.764646+00:00",
+ "descargado": "2026-12-28T23:15:35.955425+00:00",
  "eventos": [
   {
    "title": "Bank Holiday",
@@ -110,7 +110,7 @@
    "country": "GBP",
    "date": "2026-12-30T02:00:00-05:00",
    "impact": "Low",
-   "forecast": "",
+   "forecast": "-0.1%",
    "previous": "-0.2%"
   },
   {
@@ -150,7 +150,7 @@
    "country": "USD",
    "date": "2026-12-30T09:45:00-05:00",
    "impact": "Low",
-   "forecast": "56.1",
+   "forecast": "56.2",
    "previous": "57.4"
   },
   {
@@ -182,7 +182,7 @@
    "country": "CNY",
    "date": "2026-12-30T20:30:00-05:00",
    "impact": "Low",
-   "forecast": "49.3",
+   "forecast": "49.4",
    "previous": "49.4"
   },
   {
@@ -206,7 +206,7 @@
    "country": "USD",
    "date": "2026-12-31T08:30:00-05:00",
    "impact": "Low",
-   "forecast": "189K",
+   "forecast": "188K",
    "previous": "181K"
   },
   {
