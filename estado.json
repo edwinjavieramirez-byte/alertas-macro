@@ -69,7 +69,8 @@
   "USD|Core PCE Price Index m/m|2026-12-23T08:30:00-05:00",
   "USD|Final GDP q/q|2026-12-23T08:30:00-05:00",
   "JPY|BOJ Gov Ueda Speaks|2026-12-23T20:05:00-05:00",
-  "JPY|BOJ Gov Ueda Speaks|2026-12-23T23:35:00-05:00"
+  "JPY|BOJ Gov Ueda Speaks|2026-12-23T23:35:00-05:00",
+  "USD|FOMC Meeting Minutes|2026-12-30T14:00:00-05:00"
  ],
  "resumen_enviado": "2026-12-30",
  "mercado": {
@@ -104,5 +105,27 @@
  },
  "preny_enviado": "2026-12-30",
  "prefra_enviado": "2026-12-30",
- "reacciones": {}
+ "reacciones": {
+  "2026-12-30T19:00:00+00:00": {
+   "hora": "2026-12-30T19:00:00+00:00",
+   "eventos": [
+    "🔴🇺🇸 20:00 · USD · FOMC Meeting Minutes (previsto — · anterior —)"
+   ],
+   "foto": {
+    "US2Y": 4.845,
+    "US10Y": 5.064,
+    "DE10Y": 3.2934,
+    "JP10Y": 2.791,
+    "DXY": 106.952,
+    "EURUSD": 1.0601,
+    "USDJPY": 162.34,
+    "VIX": 16.74,
+    "SPF": 7389.75,
+    "NQF": 27790.0,
+    "WTI": 76.74,
+    "ORO": 3532.3
+   },
+   "enviada": false
+  }
+ }
 }
