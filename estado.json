@@ -105,27 +105,5 @@
  },
  "preny_enviado": "2026-12-30",
  "prefra_enviado": "2026-12-30",
- "reacciones": {
-  "2026-12-30T19:00:00+00:00": {
-   "hora": "2026-12-30T19:00:00+00:00",
-   "eventos": [
-    "🔴🇺🇸 20:00 · USD · FOMC Meeting Minutes (previsto — · anterior —)"
-   ],
-   "foto": {
-    "US2Y": 4.843,
-    "US10Y": 5.062,
-    "DE10Y": 3.2926,
-    "JP10Y": 2.791,
-    "DXY": 106.946,
-    "EURUSD": 1.0601,
-    "USDJPY": 162.32,
-    "VIX": 17.03,
-    "SPF": 7387.0,
-    "NQF": 27767.5,
-    "WTI": 76.77,
-    "ORO": 3538.2
-   },
-   "enviada": true
-  }
- }
+ "reacciones": {}
 }
