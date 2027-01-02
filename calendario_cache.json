@@ -1,5 +1,5 @@
 {
- "descargado": "2027-01-02T03:35:32.748271+00:00",
+ "descargado": "2027-01-02T05:40:36.346726+00:00",
  "eventos": [
   {
    "title": "Bank Holiday",
@@ -302,6 +302,14 @@
    "country": "USD",
    "date": "2027-01-01T08:00:00-05:00",
    "impact": "Holiday",
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "title": "President Trump Speaks",
+   "country": "USD",
+   "date": "2027-01-02T09:00:00-05:00",
+   "impact": "Medium",
    "forecast": "",
    "previous": ""
   }
